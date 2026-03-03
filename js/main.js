@@ -459,6 +459,35 @@ app.modal = {
   }
 };
 
+app.noticias = {
+  init: function() {
+    return $(".section__categories").each(function() {
+      var categories, grid, items;
+      categories = $(this);
+      grid = $(".noticias-grid");
+      items = grid.find(".noticia-item");
+      return categories.find(".section__category").click(function(e) {
+        var category;
+        e.preventDefault();
+        category = $(this).data("category");
+        categories.find(".section__category").removeClass("active");
+        $(this).addClass("active");
+        if (category === "all") {
+          return items.fadeIn(300);
+        } else {
+          return items.each(function() {
+            if ($(this).data("category") === category) {
+              return $(this).fadeIn(300);
+            } else {
+              return $(this).fadeOut(200);
+            }
+          });
+        }
+      });
+    });
+  }
+};
+
 app.scroll = {
   init: function() {
     var hash;
